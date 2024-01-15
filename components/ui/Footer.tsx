@@ -25,9 +25,9 @@ export default function Footer() {
             />
           </a>
         </div>
-        <h2 className="mt-9 text-[2.5rem] font-bold text-white">
+        <h3 className="mt-9 text-3xl font-bold text-white md:text-4xl lg:text-5xl">
           Coaching. Supple. AI-powered.
-        </h2>
+        </h3>
         <p className="mt-6 max-w-[41rem] text-center text-sm text-[#888]">
           SuperFit AI-powered fitness application analyzes users&apos; data and
           provides personalized workout plans and nutrition recommendations
@@ -37,8 +37,8 @@ export default function Footer() {
           <p className="rounded-3xl bg-white px-2 py-1 text-sm">👀 Insights</p>
           <p className="rounded-3xl bg-white px-2 py-1 text-sm">👋 Contact</p>
         </div>
-        <div className="flex w-full justify-between">
-          <div className="flex items-center gap-5">
+        <div className="flex w-full flex-wrap items-center justify-center md:justify-between">
+          <div className="flex items-center gap-4">
             <Image
               src="/logos/logo-white.svg"
               alt="SuperFit Logo"
@@ -57,14 +57,14 @@ export default function Footer() {
               </p>
             </div>
           </div>
-          <div className="flex items-center gap-8">
+          <div className="flex items-center gap-5">
             <Button variant="link" className="text-white">
               Privacy Policy
             </Button>
             <Button variant="link" className="text-white">
               Terms of Service
             </Button>
-            <div className="flex gap-3">
+            <div className="flex gap-2">
               <a href="/">
                 <Image
                   src="/icons/facebook.svg"

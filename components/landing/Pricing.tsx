@@ -33,8 +33,8 @@ export default function Pricing() {
   return (
     <div className="flex flex-col items-center rounded-3xl bg-[#111819] bg-yellow-to-dark px-9 py-20">
       <p className="mb-3 rounded-xl bg-yellow px-3 font-extrabold">PRO</p>
-      <p className="text-xl font-bold text-white">Pricing</p>
-      <p className=" mb-9 text-center text-5xl font-bold leading-normal text-white">
+      <p className="text-lg font-bold text-white md:text-xl">Pricing</p>
+      <p className="mb-9 text-center text-3xl font-bold leading-normal text-white md:text-4xl lg:text-5xl">
         Experience uniquely immersive AI-Powered personal training
       </p>
 
@@ -45,7 +45,7 @@ export default function Pricing() {
         {options.map((option) => (
           <div
             key={option.name}
-            className="flex justify-between border-b-2 border-gray-200 py-4 pl-4 pr-8 last:border-none"
+            className="flex flex-col border-b-2 border-gray-200 py-4 pl-4 pr-8 last:border-none md:flex-row md:justify-between"
           >
             <div className="flex items-center space-x-2">
               <RadioGroupItem

@@ -4,7 +4,7 @@ export default function Hero() {
   return (
     <div className="lg:flex ">
       <div className="flex flex-col items-center justify-center gap-8 pt-[7rem] text-center lg:w-1/2 lg:items-baseline lg:justify-start lg:text-start">
-        <h1 className="text-5xl font-bold text-primary md:text-7xl ">
+        <h1 className="text-5xl font-bold text-primary md:text-6xl lg:text-7xl">
           Reach the next level with your personal AI Fitness Coach
         </h1>
         <p className="text-gray max-w-[50ch]">

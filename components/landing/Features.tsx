@@ -29,23 +29,28 @@ const features = [
 export default function Features() {
   return (
     <>
-      <div className="my-32 text-center text-6xl font-extrabold text-primary">
+      <div className="my-32 text-center text-4xl font-extrabold text-primary md:text-5xl lg:text-6xl ">
         <h2>Boost your productivity.</h2>
         <h2>Start using our app today</h2>
       </div>
       <div className="flex flex-col gap-32 ">
         {features.map((feature, i) => (
-          <div key={i} className="flex flex-col md:flex-row md:justify-between">
+          <div
+            key={i}
+            className="flex flex-col items-center gap-8 text-center lg:flex-row lg:justify-between lg:text-start"
+          >
             {i % 2 != 0 && (
               <div className="relative flex h-[27.813rem] w-[27.813rem] flex-col items-center justify-center bg-yellow-card bg-cover px-9 py-16 ">
                 {feature.card}
               </div>
             )}
-            <div className="flex flex-col justify-center gap-6">
-              <h3 className="max-w-[34.25rem] text-5xl font-semibold text-primary">
+            <div className="flex flex-col items-center justify-center gap-6 lg:items-start">
+              <h3 className="max-w-[34.25rem] text-3xl font-semibold text-primary md:text-4xl lg:text-5xl">
                 {feature.title}
               </h3>
-              <p className="text-gray max-w-[50ch]">{feature.description}</p>
+              <p className="text-gray max-w-[50ch] text-center lg:text-start">
+                {feature.description}
+              </p>
             </div>
             {i % 2 == 0 && (
               <div className="relative flex h-[27.813rem] w-[27.813rem] flex-col items-center justify-center bg-yellow-card bg-cover px-9 py-16 ">

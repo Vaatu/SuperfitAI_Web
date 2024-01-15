@@ -43,7 +43,7 @@ export default function Ratings() {
     <>
       <div className="my-32 text-center">
         <p className="text-xl font-bold text-gray-400">Rating & Reviews</p>
-        <h2 className="text-5xl font-extrabold text-primary">
+        <h2 className="text-4xl font-extrabold text-primary md:text-5xl lg:text-6xl">
           Trusted by people
         </h2>
       </div>

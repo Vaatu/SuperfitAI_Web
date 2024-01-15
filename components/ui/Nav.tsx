@@ -22,7 +22,7 @@ export default function Nav() {
       <div className="flex gap-3">
         <Button>Join our beta</Button>
         <DropdownMenu>
-          <DropdownMenuTrigger className="rounded-xl bg-white px-6 py-4 text-sm font-semibold">
+          <DropdownMenuTrigger className="rounded-xl bg-[#E7E7E7] px-6 py-4 text-sm font-semibold lg:bg-white">
             Menu <span className="font-extrabold">:</span>
           </DropdownMenuTrigger>
           <DropdownMenuContent>

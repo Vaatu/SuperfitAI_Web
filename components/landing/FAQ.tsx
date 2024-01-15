@@ -34,14 +34,16 @@ const questions = [
 
 export default function FAQ() {
   return (
-    <div className="my-36 flex items-center ">
-      <div className="w-1/2">
-        <p className=" max-w-80 text-6xl font-extrabold">How can we help?</p>
+    <div className="my-36 flex flex-col items-center gap-6 md:flex-row">
+      <div className="md:w-1/2">
+        <p className="text-center text-5xl font-extrabold md:max-w-80 md:text-6xl">
+          How can we help?
+        </p>
       </div>
-      <Accordion type="single" collapsible className="w-1/2">
+      <Accordion type="single" collapsible className="md:w-1/2">
         {questions.map(({ question, answer }) => (
           <AccordionItem value={question} key={question}>
-            <AccordionTrigger className="py-9 text-xl font-semibold">
+            <AccordionTrigger className="py-9 text-start text-lg font-semibold md:text-xl">
               {question}
             </AccordionTrigger>
             <AccordionContent>{answer}</AccordionContent>

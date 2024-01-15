@@ -9,12 +9,12 @@ const montserrat = Montserrat({
 export default function Steps() {
   return (
     <>
-      <div className="my-32 text-center text-5xl font-extrabold text-primary">
+      <div className="my-32 text-center text-4xl font-extrabold text-primary md:text-5xl lg:text-6xl">
         <h2>How it works</h2>
       </div>
-      <div className="flex flex-wrap justify-between">
+      <div className="min-[74rem]:justify-between flex flex-wrap justify-center gap-6">
         <div
-          className={`max-w-96 rounded-3xl bg-yellow-gradient pb-5 pl-7  pt-9`}
+          className={`max-w-96 rounded-3xl bg-yellow-gradient pb-5 pl-7 pt-9`}
         >
           <div className="mb-8 flex justify-between pr-11">
             <Image src="/icons/box-2.svg" width={48} height={48} alt="step1" />
