@@ -39,6 +39,7 @@ export default function Hero() {
           fill
           sizes="45vw, 62.5rem"
           className="hidden object-cover lg:block"
+          priority={true}
         />
       </div>
     </div>

@@ -75,7 +75,7 @@ export default function Footer() {
               </a>
               <a href="/">
                 <Image
-                  src="/icons/linkedin.svg"
+                  src="/icons/linkedIn.svg"
                   alt="linkedin logo"
                   width={39}
                   height={39}
