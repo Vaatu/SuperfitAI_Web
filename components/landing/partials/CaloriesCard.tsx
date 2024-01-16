@@ -11,9 +11,11 @@ export default function CaloriesCard() {
           height={60}
           color="#0F2D31"
         />
-        <p className="text-6xl font-bold text-primary">2234</p>
+        <p className="text-4xl font-bold text-primary sm:text-6xl">2234</p>
       </div>
-      <p className="text-lg font-bold">Target Core, Leg, Chest, Biceps</p>
+      <p className="text-sm font-bold sm:text-lg">
+        Target Core, Leg, Chest, Biceps
+      </p>
       <ul className="grid w-full grid-cols-3">
         <li className="flex flex-col items-center gap-2">
           <div className="flex h-14 w-14 items-center justify-center rounded-full bg-primary">
@@ -22,25 +24,24 @@ export default function CaloriesCard() {
               alt="clock"
               width={45}
               height={45}
-              layout="fixed"
             />
           </div>
-          <p className="text-sm font-semibold">10 exercises</p>
+          <p className="text-xs font-semibold sm:text-sm">10 exercises</p>
         </li>
         <li className="flex flex-col items-center gap-2">
           <div className="flex  h-14 w-14 items-center justify-center rounded-full bg-primary">
             <Image src="/icons/clock.svg" alt="clock" width={29} height={29} />
           </div>
-          <p className="text-sm font-semibold">30 Sets</p>
+          <p className="text-xs font-semibold sm:text-sm">30 Sets</p>
         </li>
         <li className="flex flex-col items-center gap-2">
           <div className="flex h-14 w-14 items-center justify-center rounded-full bg-primary">
             <Image src="/icons/flame.svg" alt="clock" width={19} height={24} />
           </div>
-          <p className="text-sm font-semibold">438 Kcal</p>
+          <p className="text-xs font-semibold sm:text-sm">438 Kcal</p>
         </li>
       </ul>
-      <p className="pt-3 text-sm font-semibold">Calories Left</p>
+      <p className="pt-3 text-xs font-semibold sm:text-sm">Calories Left</p>
     </div>
   );
 }

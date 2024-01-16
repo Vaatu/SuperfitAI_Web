@@ -37,13 +37,12 @@ export default function Features() {
         {features.map((feature, i) => (
           <div
             key={i}
-            className="flex flex-col items-center gap-8 text-center lg:flex-row lg:justify-between lg:text-start"
+            className={`flex  flex-col-reverse items-center gap-8  text-center lg:justify-between lg:gap-0 lg:text-start ${i == 1 ? "lg:flex-row" : "lg:flex-row-reverse"}`}
           >
-            {i % 2 != 0 && (
-              <div className="relative flex h-[27.813rem] w-[27.813rem] flex-col items-center justify-center bg-yellow-card bg-cover px-9 py-16 ">
-                {feature.card}
-              </div>
-            )}
+            <div className="relative flex h-[18.75rem] w-[18.75rem] flex-col items-center justify-center bg-yellow-card bg-cover px-9 py-16 sm:h-[27rem] sm:w-[27rem] ">
+              {feature.card}
+            </div>
+
             <div className="flex flex-col items-center justify-center gap-6 lg:items-start">
               <h3 className="max-w-[34.25rem] text-3xl font-semibold text-primary md:text-4xl lg:text-5xl">
                 {feature.title}
@@ -52,11 +51,6 @@ export default function Features() {
                 {feature.description}
               </p>
             </div>
-            {i % 2 == 0 && (
-              <div className="relative flex h-[27.813rem] w-[27.813rem] flex-col items-center justify-center bg-yellow-card bg-cover px-9 py-16 ">
-                {feature.card}
-              </div>
-            )}
           </div>
         ))}
       </div>

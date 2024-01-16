@@ -31,10 +31,12 @@ const options = [
 ];
 export default function Pricing() {
   return (
-    <div className="flex flex-col items-center rounded-3xl bg-[#111819] bg-yellow-to-dark px-9 py-20">
-      <p className="mb-3 rounded-xl bg-yellow px-3 font-extrabold">PRO</p>
-      <p className="text-lg font-bold text-white md:text-xl">Pricing</p>
-      <p className="mb-9 text-center text-3xl font-bold leading-normal text-white md:text-4xl lg:text-5xl">
+    <div className="flex flex-col items-center rounded-3xl bg-[#111819] bg-yellow-to-dark px-3 py-20 sm:px-9">
+      <p className="mb-3 rounded-xl bg-yellow px-3 text-xs font-extrabold sm:text-base">
+        PRO
+      </p>
+      <p className="font-bold text-white sm:text-lg md:text-xl">Pricing</p>
+      <p className="mb-9 text-center text-2xl font-bold leading-normal text-white sm:text-3xl md:text-4xl lg:text-5xl">
         Experience uniquely immersive AI-Powered personal training
       </p>
 
@@ -45,7 +47,7 @@ export default function Pricing() {
         {options.map((option) => (
           <div
             key={option.name}
-            className="flex flex-col border-b-2 border-gray-200 py-4 pl-4 pr-8 last:border-none md:flex-row md:justify-between"
+            className="flex flex-col  justify-between border-b-2 border-gray-200 py-4 pl-4 pr-8 last:border-none md:flex-row"
           >
             <div className="flex items-center space-x-2">
               <RadioGroupItem
@@ -53,7 +55,10 @@ export default function Pricing() {
                 id={option.name}
                 className="h-6 w-6 border-none bg-[#DFDFDF] aria-checked:bg-yellow"
               />
-              <Label htmlFor={option.name} className="text-lg font-extrabold">
+              <Label
+                htmlFor={option.name}
+                className="font-extrabold sm:text-lg"
+              >
                 {option.name}
                 {option.badge && (
                   <span
@@ -66,16 +71,16 @@ export default function Pricing() {
             </div>
             <div>
               <div className="flex items-center justify-end">
-                <p className="text-end text-2xl font-normal text-gray-500">
+                <p className="text-end font-normal text-gray-500 sm:text-2xl">
                   EGP
                 </p>
-                <p className="text-end text-4xl  font-extrabold text-[#37352F]">
+                <p className="text-end text-2xl font-extrabold  text-[#37352F] sm:text-4xl">
                   {option.price}
                 </p>
               </div>
-              <p className="text-end font-normal text-gray-500">
+              <p className="text-end text-sm font-normal text-gray-500 sm:text-base">
                 {option.frequency === "billed annually" && (
-                  <span className="mr-3 rounded bg-[#189726]/[.13] px-2 py-1 text-xs font-semibold text-[#189726]">
+                  <span className="mr-3 rounded bg-[#189726]/[.13] px-2 py-1 text-[10px] font-semibold text-[#189726] sm:text-xs">
                     Save 17%
                   </span>
                 )}
@@ -86,7 +91,7 @@ export default function Pricing() {
         ))}
       </RadioGroup>
 
-      <p className="my-8 text-white">
+      <p className="my-8 text-center text-white">
         Unlock your training potential with a two week risk-free trial
       </p>
 

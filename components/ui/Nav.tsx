@@ -4,11 +4,11 @@ import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { Dot } from "lucide-react";
+import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
+import { Menu } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 export default function Nav() {
   return (
@@ -18,19 +18,60 @@ export default function Nav() {
         alt="Superfit Logo"
         width={76}
         height={78}
+        className="hidden sm:block"
       />
-      <div className="flex gap-3">
+      <Image
+        src="/logos/logo-dark.svg"
+        alt="Superfit Logo"
+        width={45}
+        height={46}
+        className="block sm:hidden"
+      />
+      <Sheet>
+        <SheetTrigger asChild className="block sm:hidden">
+          <Menu size={24} />
+        </SheetTrigger>
+        <SheetContent className="pt-12">
+          <a
+            href="/"
+            className="flex w-full items-center justify-between py-3 font-bold "
+          >
+            Login
+            <ArrowRight size={16} />
+          </a>
+          <a
+            href="/"
+            className="flex w-full items-center justify-between py-3 font-bold"
+          >
+            Contact us
+            <ArrowRight size={16} />
+          </a>
+        </SheetContent>
+      </Sheet>
+      <div className="hidden gap-3 sm:flex">
         <Button>Join our beta</Button>
         <DropdownMenu>
           <DropdownMenuTrigger className="rounded-xl bg-[#E7E7E7] px-6 py-4 text-sm font-semibold lg:bg-white">
             Menu <span className="font-extrabold">:</span>
           </DropdownMenuTrigger>
-          <DropdownMenuContent>
+          <DropdownMenuContent className="min-w-40">
             <DropdownMenuItem>
-              <Button variant="link">Login</Button>
+              <a
+                href="/"
+                className="flex w-full items-center justify-between  hover:underline"
+              >
+                Login
+                <ArrowRight size={16} />
+              </a>
             </DropdownMenuItem>
             <DropdownMenuItem>
-              <Button variant="link">Contact us</Button>
+              <a
+                href="/"
+                className="flex w-full items-center justify-between  hover:underline"
+              >
+                Contact us
+                <ArrowRight size={16} />
+              </a>
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>

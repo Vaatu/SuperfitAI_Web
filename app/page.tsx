@@ -11,7 +11,7 @@ import Footer from "@/components/ui/Footer";
 export default function Home() {
   return (
     <>
-      <div className="mx-auto max-w-7xl rounded-3xl px-7">
+      <div className="mx-auto max-w-7xl rounded-3xl px-3 sm:px-6">
         <Nav />
         <Hero />
         <Hero2 />
