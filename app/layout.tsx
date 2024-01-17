@@ -11,6 +11,7 @@ export const metadata: Metadata = {
   title: "Superfit",
   description: "Reach the next level with your personal AI Fitness Coach",
   keywords: ["fitness", "ai", "coach", "personal", "workout", "nutrition"],
+  metadataBase: new URL("https://superfit-iota.vercel.app/"),
   openGraph: {
     type: "website",
     locale: "en_US",
