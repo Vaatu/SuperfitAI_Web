@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { Manrope } from "next/font/google";
-import "./globals.css";
+import Footer from "@/components/ui/Footer";
+import { auth } from "@/lib/auth";
+import SessionProvider from "@/components/SessionProvider";
+import "./globals.scss";
 
 const manrope = Manrope({
   subsets: ["latin"],
@@ -21,14 +24,20 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const session = await auth();
   return (
     <html lang="en">
-      <body className={manrope.className}>{children}</body>
+      <SessionProvider session={session}>
+        <body className={manrope.className}>
+          {children}
+          <Footer />
+        </body>
+      </SessionProvider>
     </html>
   );
 }
