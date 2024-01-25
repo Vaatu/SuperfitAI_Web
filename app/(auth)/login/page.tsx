@@ -43,7 +43,7 @@ export default function Login() {
     });
 
     if (res?.error) {
-      setError("Invalid email or password.");
+      setError("Invalid email or password");
     } else {
       router.push(DEFAULT_LOGIN_REDIRECT);
     }
