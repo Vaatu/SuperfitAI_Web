@@ -25,7 +25,7 @@ export default function Nav() {
   const { data: session } = useSession();
 
   const handleLogout = () => {
-    signOut({ callbackUrl: "/" });
+    signOut();
     router.push("/");
   };
 
@@ -116,7 +116,7 @@ export default function Nav() {
             </Link>
           )}
           <Link
-            href="/"
+            href="/contact-us"
             className="flex w-full items-center justify-between py-3 font-bold"
           >
             Contact us
@@ -194,7 +194,7 @@ export default function Nav() {
             </DropdownMenuItem>
             <DropdownMenuItem asChild>
               <Link
-                href="/"
+                href="/contact-us"
                 className="flex w-full cursor-pointer items-center  justify-between hover:underline"
               >
                 Contact us

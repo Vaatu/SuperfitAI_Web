@@ -9,7 +9,7 @@ import Nav from "@/components/ui/Nav";
 
 export default function Home() {
   return (
-    <div className="mx-auto max-w-7xl rounded-3xl px-3 sm:px-6">
+    <div className="mx-auto max-w-7xl rounded-3xl px-5 sm:px-6">
       <Nav />
       <Hero />
       <Hero2 />
