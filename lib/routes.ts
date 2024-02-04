@@ -5,7 +5,6 @@
  */
 export const publicRoutes = [
     "/",
-    "/auth/new-verification",
     "/contact-us"
 ];
 
@@ -15,7 +14,9 @@ export const publicRoutes = [
  * @type {string[]}
  */
 export const authRoutes = [
-    "/login"
+    "/login",
+    "/new-password",
+    "/forgot-password",
 ];
 
 /**

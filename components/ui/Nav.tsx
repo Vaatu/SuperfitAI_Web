@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -12,45 +13,43 @@ import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { Menu } from "lucide-react";
 import { ArrowRight } from "lucide-react";
 import { Crown } from "lucide-react";
-import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { useSession } from "next-auth/react";
 import { signOut } from "next-auth/react";
 
 export default function Nav() {
   const pathname = usePathname();
-  const router = useRouter();
   const isRoot = pathname === "/";
   const isSubscribe = pathname === "/subscribe";
   const { data: session } = useSession();
-
   const handleLogout = () => {
-    signOut();
-    router.push("/");
+    signOut({ callbackUrl: "/" });
   };
 
   return (
     <nav
-      className={`sticky z-10 mx-auto flex w-full max-w-7xl items-center px-3 pt-8 sm:px-6 ${
+      className={`sticky z-10 mx-auto flex w-full max-w-7xl items-center px-3 pt-8 md:px-0 ${
         isRoot || isSubscribe ? "justify-between" : "justify-end"
       }`}
     >
       {(isRoot || isSubscribe) && (
         <>
-          <Image
-            src={isRoot ? "/logos/logo-dark.svg" : "/logos/logo-yellow.svg"}
-            alt="Superfit Logo"
-            width={76}
-            height={78}
-            className="hidden sm:block"
-          />
-          <Image
-            src={isRoot ? "/logos/logo-dark.svg" : "/logos/logo-yellow.svg"}
-            alt="Superfit Logo"
-            width={45}
-            height={46}
-            className="block sm:hidden"
-          />
+          <Link href="/">
+            <Image
+              src={isRoot ? "/logos/logo-dark.svg" : "/logos/logo-yellow.svg"}
+              alt="Superfit Logo"
+              width={76}
+              height={78}
+              className="hidden sm:block"
+            />
+            <Image
+              src={isRoot ? "/logos/logo-dark.svg" : "/logos/logo-yellow.svg"}
+              alt="Superfit Logo"
+              width={45}
+              height={46}
+              className="block sm:hidden"
+            />
+          </Link>
         </>
       )}
       <Sheet>

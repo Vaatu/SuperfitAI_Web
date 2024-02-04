@@ -82,7 +82,7 @@ export default function Login() {
             )}
           />
           <FormMessage className="mb-7 text-center">{error}</FormMessage>
-          <div className="flex justify-between">
+          {/*<div className="flex justify-between">
             <FormField
               control={form.control}
               name="remember"
@@ -102,7 +102,7 @@ export default function Login() {
             <Link href="/forgot-password" className="text-sm text-red-600">
               Reset Password
             </Link>
-          </div>
+              </div>*/}
           <Button
             type="submit"
             size="full"

@@ -5,11 +5,9 @@ import { JWT } from "next-auth/jwt"
 declare module "next-auth" {
     interface User {
         isSubscribed: boolean
+        accessToken: string
     }
-
 }
-
-
 
 export const {
     handlers: { GET, POST },
@@ -25,7 +23,7 @@ export const {
             },
             async authorize(credentials) {
                 try {
-                    const authResponse = await fetch("http://admin.superfitai.com/auth/login/", {
+                    const authResponse = await fetch("https://admin.superfitai.com/auth/login/", {
                         method: "POST",
                         headers: {
                             "Content-Type": "application/json",
@@ -40,8 +38,10 @@ export const {
                     }
 
                     const user = await authResponse.json()
-                    user.isSubscribed = false
-                    user.name = "Superfit user"
+                    user.isSubscribed = user.has_subscription
+                    user.name = user.name
+                    user.email = credentials?.email
+                    user.accessToken = user.access
                     return user
 
                 } catch (error) {
@@ -60,15 +60,17 @@ export const {
         //maxAge: 10
     },
     callbacks: {
-        async jwt({ token, user }) {
+        async jwt({ token, user, trigger, session }) {
+            if (trigger === 'update' && session.done) {
+                token.isSubscribed = true
+            }
+
             if (user) {
                 token = { ...token, ...user }
             }
             return token
         },
         async session({ session, token }: { session: Session; token?: JWT }) {
-
-
             if (token && session.user) {
                 session.user = { ...session.user, ...token }
             }

@@ -34,7 +34,6 @@ export default function ForgetPassword() {
   });
 
   function onSubmit(values: z.infer<typeof formSchema>) {
-    console.log(values);
     setCodeView(true);
   }
 

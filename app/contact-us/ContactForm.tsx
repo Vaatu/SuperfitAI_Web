@@ -4,6 +4,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 
+import { useSession } from "next-auth/react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
@@ -21,16 +22,16 @@ const FormSchema = z.object({
 });
 
 export default function ContactForm() {
+  const { data: session } = useSession();
   const form = useForm<z.infer<typeof FormSchema>>({
     resolver: zodResolver(FormSchema),
     defaultValues: {
-      email: "",
+      email: session?.user?.email || "",
       message: "",
     },
   });
 
   function onSubmit(data: z.infer<typeof FormSchema>) {
-    // redirect to email app in onther tab
     window.open(
       `mailto:contact@superfitai.com` +
         `
