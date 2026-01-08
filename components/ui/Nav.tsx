@@ -124,8 +124,87 @@ export default function Nav() {
         </SheetContent>
       </Sheet>
       <div className="hidden gap-3 sm:flex">
-        {!!!session && <Button>Join our beta</Button>}
-        <DropdownMenu>
+        {/* {!!!session && <Button>Join our beta</Button>} */}
+        {session && (
+          <DropdownMenu>
+            <DropdownMenuTrigger
+              className={`flex items-center gap-1 rounded-xl bg-[#E7E7E7]  px-6 text-sm font-semibold
+            ${session ? "py-2" : "py-4"}`}
+            >
+              {session?.user ? (
+                <>
+                  <div className="relative">
+                    {session.user.isSubscribed && (
+                      <Crown
+                        size={17}
+                        className="absolute -left-1 -top-1 -rotate-45 text-black"
+                      />
+                    )}
+                    <Image
+                      src="/avatar.png"
+                      alt="Profile picture"
+                      width={40}
+                      height={40}
+                      className="rounded-full bg-[#DBD1FC]"
+                    />
+                    {session.user.isSubscribed && (
+                      <span className="absolute -bottom-1 left-7 rounded-md bg-yellow px-1 text-[0.5rem] font-extrabold">
+                        PRO
+                      </span>
+                    )}
+                  </div>
+                  <span>{session.user.name}</span>
+                </>
+              ) : (
+                null // <>Menu</>
+              )}{" "}
+              {/* <span className="text-lg font-extrabold">:</span> */}
+            </DropdownMenuTrigger>
+            <DropdownMenuContent className="min-w-40">
+              <DropdownMenuItem asChild>
+                {session ? (
+                  <Button
+                    onClick={handleLogout}
+                    variant="link"
+                    className="flex w-full cursor-pointer items-center justify-between hover:underline"
+                  >
+                    Logout
+                    <ArrowRight size={16} />
+                  </Button>
+                ) : (
+                  <Link
+                    href="/login"
+                    className="flex w-full cursor-pointer items-center justify-between hover:underline"
+                  >
+                    Login
+                    <ArrowRight size={16} />
+                  </Link>
+                )}
+              </DropdownMenuItem>
+              <DropdownMenuItem asChild>
+                {session && !session.user?.isSubscribed && (
+                  <Link
+                    href="/subscribe"
+                    className="flex w-full cursor-pointer items-center  justify-between hover:underline"
+                  >
+                    Subscribe
+                    <ArrowRight size={16} />
+                  </Link>
+                )}
+              </DropdownMenuItem>
+              <DropdownMenuItem asChild>
+                <Link
+                  href="/contact-us"
+                  className="flex w-full cursor-pointer items-center  justify-between hover:underline"
+                >
+                  Contact us
+                  <ArrowRight size={16} />
+                </Link>
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+        )}
+        {/* <DropdownMenu>
           <DropdownMenuTrigger
             className={`flex items-center gap-1 rounded-xl bg-[#E7E7E7]  px-6 text-sm font-semibold
           ${session ? "py-2" : "py-4"}`}
@@ -155,7 +234,7 @@ export default function Nav() {
                 <span>{session.user.name}</span>
               </>
             ) : (
-              <>Menu</>
+              null // <>Menu</>
             )}{" "}
             <span className="text-lg font-extrabold">:</span>
           </DropdownMenuTrigger>
@@ -201,7 +280,7 @@ export default function Nav() {
               </Link>
             </DropdownMenuItem>
           </DropdownMenuContent>
-        </DropdownMenu>
+        </DropdownMenu> */}
       </div>
     </nav>
   );
