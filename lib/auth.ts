@@ -15,6 +15,7 @@ export const {
     signIn,
     signOut,
 } = NextAuth({
+    trustHost: true, // Required for NextAuth to work with proxies/reverse proxies (Coolify)
     providers: [
         CredentialsProvider({
             credentials: {
