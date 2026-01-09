@@ -10,15 +10,17 @@ const manrope = Manrope({
   weight: ["400", "500", "600", "800"],
 });
 
+const baseUrl = process.env.NEXTAUTH_URL || process.env.NEXT_PUBLIC_BASE_URL || "https://superfit-iota.vercel.app";
+
 export const metadata: Metadata = {
   title: "Superfit",
   description: "Reach the next level with your personal AI Fitness Coach",
   keywords: ["fitness", "ai", "coach", "personal", "workout", "nutrition"],
-  metadataBase: new URL("https://superfit-iota.vercel.app/"),
+  metadataBase: new URL(baseUrl),
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://superfit-iota.vercel.app",
+    url: baseUrl,
     title: "Superfit",
     description: "Reach the next level with your personal AI Fitness Coach",
   },
